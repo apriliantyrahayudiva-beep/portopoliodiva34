@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usability Testing | DIVA SPACE</title>
+
+<style>
+:root {
+    --bg-main: #080c17;
+    --bg-section: #0d1428;
+    --bg-card: #111d39;
+    --blue: #2878f0;
+    --purple: #7959e8;
+    --white: #f0f3ff;
+    --muted: #aab6d2;
+    --gradient: linear-gradient(135deg, #2878f0, #7959e8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #0d1428;
+    border-bottom: 1px solid #26365b;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span, h1 span, h2 span {
+    color: #7959e8;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+.container {
+    width: 84%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.hero {
+    padding: 100px 0;
+    text-align: center;
+    background: radial-gradient(circle at top, #19264a, #080c17 65%);
+}
+
+.label {
+    color: #55c8ff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    background: var(--gradient);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 75px 0;
+}
+
+.section-label {
+    color: #55c8ff;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.intro {
+    color: var(--muted);
+    max-width: 750px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid #26365b;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p, .card li {
+    color: var(--muted);
+}
+
+.card ul {
+    padding-left: 22px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #26365b;
+}
+
+th {
+    background: #19264a;
+}
+
+td {
+    color: var(--muted);
+}
+
+/* GAMBAR REKOMENDASI */
+
+.rekomendasi-image {
+    width: 100%;
+    max-width: 750px;
+    display: block;
+    margin: 25px auto;
+    border-radius: 15px;
+    border: 1px solid #26365b;
+    object-fit: contain;
+}
+
+/* DOKUMENTASI */
+
+#dokumentasi {
+    overflow: hidden;
+}
+
+.doc-intro {
+    color: var(--muted);
+    max-width: 750px;
+    margin-bottom: 25px;
+}
+
+.doc-subtitle {
+    text-align: center;
+    font-size: 22px;
+    margin: 45px 0 5px;
+}
+
+.doc-description {
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.fan-gallery {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    height: 340px;
+    margin: 10px auto 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fan-card {
+    position: absolute;
+    width: 205px;
+    padding: 10px;
+    border-radius: 17px;
+    background: var(--bg-card);
+    border: 1px solid rgba(121,89,232,.4);
+    box-shadow: 0 15px 35px rgba(0,0,0,.4);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.fan-card:nth-child(1) {
+    transform: translateX(-230px) rotate(-18deg);
+    z-index: 1;
+}
+
+.fan-card:nth-child(2) {
+    transform: translateX(-115px) rotate(-9deg);
+    z-index: 2;
+}
+
+.fan-card:nth-child(3) {
+    transform: translateY(-15px);
+    z-index: 3;
+}
+
+.fan-card:nth-child(4) {
+    transform: translateX(115px) rotate(9deg);
+    z-index: 2;
+}
+
+.fan-card:nth-child(5) {
+    transform: translateX(230px) rotate(18deg);
+    z-index: 1;
+}
+
+.fan-card:hover {
+    transform: translateY(-35px) scale(1.08) rotate(0deg);
+    z-index: 10;
+    box-shadow: 0 25px 45px rgba(40,120,240,.3);
+}
+
+.fan-card img {
+    display: block;
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 11px;
+    background: #19264a;
+}
+
+.fan-card video {
+    display: block;
+    width: 100%;
+    height: 185px;
+    border-radius: 11px;
+    background: #000;
+    object-fit: cover;
+}
+
+.fan-card p {
+    text-align: center;
+    color: var(--white);
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.doc-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.doc-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(167,139,250,.2);
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    transition: .3s;
+    flex: 1;
+    min-width: 250px;
+    max-width: 400px;
+}
+
+.doc-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.doc-card h3 {
+    margin-bottom: 8px;
+}
+
+.doc-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.doc-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: var(--gradient);
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.doc-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(121,89,232,.3);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #0d1428;
+    color: var(--muted);
+    border-top: 1px solid #26365b;
+}
+
+@media(max-width: 760px) {
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    h2 {
+        font-size: 27px;
+    }
+
+    .fan-gallery {
+        height: 260px;
+    }
+
+    .fan-card {
+        width: 125px;
+        padding: 6px;
+    }
+
+    .fan-card img,
+    .fan-card video {
+        height: 125px;
+    }
+
+    .fan-card:nth-child(1) {
+        transform: translateX(-116px) rotate(-16deg);
+    }
+
+    .fan-card:nth-child(2) {
+        transform: translateX(-58px) rotate(-8deg);
+    }
+
+    .fan-card:nth-child(3) {
+        transform: translateY(-10px);
+    }
+
+    .fan-card:nth-child(4) {
+        transform: translateX(58px) rotate(8deg);
+    }
+
+    .fan-card:nth-child(5) {
+        transform: translateX(116px) rotate(16deg);
+    }
+
+    .fan-card:hover {
+        transform: translateY(-25px) scale(1.06) rotate(0deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">DIVA <span>SPACE.</span></div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#metode">Metode</a>
+        <a href="#dokumentasi">Dokumentasi</a>
+    </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="container">
+        <div class="label">PROJECT 02 — UI/UX RESEARCH</div>
+        <h1>Usability Testing<br><span>Website Sekolah</span></h1>
+
+        <p>
+            Pengujian usability dilakukan untuk mengetahui tingkat kemudahan
+            pengguna dalam menggunakan website sekolah serta menemukan
+            bagian yang perlu diperbaiki.
+        </p>
+
+        <a href="#tentang" class="button">Lihat Proyek</a>
+    </div>
+</section>
+
+<!-- 01 TENTANG -->
+
+<section id="tentang">
+    <div class="container">
+        <div class="section-label">01 — TENTANG PROYEK</div>
+        <h2>Tentang <span>Pengujian</span></h2>
+
+        <p class="intro">
+            Proyek ini membahas pengujian usability pada website sekolah.
+            Pengujian bertujuan mengetahui pengalaman pengguna ketika
+            mengakses fitur dan informasi yang tersedia pada website.
+        </p>
+
+        <div class="card">
+            <h3>Tujuan Pengujian</h3>
+            <p>
+                Mengetahui kemudahan penggunaan website, mengidentifikasi
+                kendala yang dialami pengguna, dan memberikan rekomendasi
+                perbaikan berdasarkan hasil pengujian.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 02 METODE -->
+
+<section id="metode">
+    <div class="container">
+        <div class="section-label">02 — METODE</div>
+        <h2>Metode <span>Pengujian</span></h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Usability Testing</h3>
+                <p>Pengguna diminta mencoba beberapa tugas pada website sekolah.</p>
+            </div>
+
+            <div class="card">
+                <h3>Single Ease Question (SEQ)</h3>
+                <p>Pengguna memberikan penilaian terhadap tingkat kemudahan setiap tugas.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 04 REKOMENDASI -->
+
+<section>
+    <div class="container">
+        <div class="section-label">04 — REKOMENDASI</div>
+        <h2>Rekomendasi <span>Perbaikan</span></h2>
+
+        <div class="card">
+
+            <img
+                src="Dokumentasi3/WhatsApp Image 2026-12-20 at 06.23.16.jpeg"
+                alt="Gambar rekomendasi perbaikan website"
+                class="rekomendasi-image"
+            >
+
+            <ul>
+                <li>Menyederhanakan navigasi website.</li>
+                <li>Meningkatkan keterbacaan teks.</li>
+                <li>Memperjelas tampilan tombol dan menu.</li>
+                <li>Meningkatkan kenyamanan tampilan pada perangkat mobile.</li>
+            </ul>
+
+        </div>
+    </div>
+</section>
+
+<!-- 05 KESIMPULAN -->
+
+<section>
+    <div class="container">
+        <div class="section-label">05 — KESIMPULAN</div>
+        <h2>Kesimpulan <span>Proyek</span></h2>
+
+        <div class="card">
+            <p>
+                Pengujian usability membantu mengetahui pengalaman pengguna
+                saat mengakses website sekolah. Hasil pengujian dapat digunakan
+                sebagai dasar untuk meningkatkan kualitas tampilan dan
+                kemudahan penggunaan website.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 06 DOKUMENTASI -->
+
+<section id="dokumentasi">
+    <div class="container">
+
+        <div class="section-label">06 — DOKUMENTASI</div>
+        <h2>Dokumentasi <span>Pengujian</span></h2>
+
+        <p class="doc-intro">
+            Dokumentasi kegiatan pengujian usability website sekolah,
+            meliputi foto lembar pengujian, video dokumentasi,
+            dokumen PDF, desain Figma, dan website sekolah.
+        </p>
+
+        <h3 class="doc-subtitle">Galeri Foto Pengujian</h3>
+
+        <p class="doc-description">
+            Kumpulan foto dokumentasi kegiatan pengujian usability.
+        </p>
+
+        <div class="fan-gallery">
+
+            <div class="fan-card">
+                <img src="dokumentasi/img.2/WhatsApp Image 2026-12-02 at 03.36.01 (1).jpeg" alt="Foto pengujian 1">
+                <p>Dokumentasi 01</p>
+            </div>
+
+            <div class="fan-card">
+                <img src="dokumentasi/img.2/WhatsApp Image 2026-12-02 at 03.36.01 (2).jpeg" alt="Foto pengujian 2">
+                <p>Dokumentasi 02</p>
+            </div>
+
+            <div class="fan-card">
+                <img src="dokumentasi/img.2/WhatsApp Image 2026-12-02 at 03.36.01.jpeg" alt="Foto pengujian 3">
+                <p>Dokumentasi 03</p>
+            </div>
+
+            <div class="fan-card">
+                <img src="dokumentasi/img.2/WhatsApp Image 2026-12-02 at 03.36.02 (1).jpeg" alt="Foto pengujian 4">
+                <p>Dokumentasi 04</p>
+            </div>
+
+        </div>
+
+        <h3 class="doc-subtitle">Video Dokumentasi</h3>
+
+        <p class="doc-description">
+            Kumpulan video proses pelaksanaan pengujian usability.
+        </p>
+
+        <div class="fan-gallery">
+
+            <div class="fan-card">
+                <video controls preload="metadata">
+                    <source src="dokumentasi2/video/WhatsApp Video 2026-12-07 at 23.57.00.mp4" type="video/mp4">
+                    Browser tidak mendukung video.
+                </video>
+                <p>Video Pengujian 01</p>
+            </div>
+
+            <div class="fan-card">
+                <video controls preload="metadata">
+                    <source src="dokumentasi2/video/WhatsApp Video 2026-12-15 at 05.24.18.mp4" type="video/mp4">
+                    Browser tidak mendukung video.
+                </video>
+                <p>Video Pengujian 02</p>
+            </div>
+
+            <div class="fan-card">
+                <video controls preload="metadata">
+                    <source src="dokumentasi2/video/WhatsApp Video 2026-12-17 at 00.11.45.mp4" type="video/mp4">
+                    Browser tidak mendukung video.
+                </video>
+                <p>Video Pengujian 03</p>
+            </div>
+
+            <div class="fan-card">
+                <video controls preload="metadata">
+                    <source src="dokumentasi2/video/WhatsApp Video 2026-12-17 at 14.07.46.mp4" type="video/mp4">
+                    Browser tidak mendukung video.
+                </video>
+                <p>Video Pengujian 04</p>
+            </div>
+
+        </div>
+
+        <h3 class="doc-subtitle">Dokumen & Desain</h3>
+
+        <p class="doc-description">
+            Akses dokumen pengujian, desain Figma, dan website sekolah.
+        </p>
+
+        <div class="doc-links">
+
+            <div class="doc-card">
+                <h3>📄 Lembar Pengujian</h3>
+
+                <p>
+                    Buka dokumen PDF lembar pengujian usability
+                    untuk melihat hasil dan catatan pengujian.
+                </p>
+
+                <a href="https://drive.google.com/folderview?id=1HEmfEQ_ICVjvgrcSO0BH4nZq9TZFX_ov"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="doc-button">
+                    Lihat PDF ↗
+                </a>
+            </div>
+
+            <div class="doc-card">
+                <h3>🎨 Desain Figma</h3>
+
+                <p>
+                    Lihat desain dan rancangan tampilan website
+                    melalui tautan Figma berikut.
+                </p>
+
+                <a href="https://www.figma.com/design/avePHIzZTBnnHXfVM0TVft/Untitled?m=auto&t=etJzaKOjwz1WETMc-6"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="doc-button">
+                    Lihat Desain Figma ↗
+                </a>
+            </div>
+
+            <div class="doc-card">
+                <h3>🌐 Website Sekolah</h3>
+
+                <p>
+                    Kunjungi halaman utama website sekolah
+                    yang menjadi objek pengujian usability.
+                </p>
+
+                <a href="https://sman9bdg.sch.id/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="doc-button">
+                    Kunjungi Website ↗
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    © 2026 DIVA SPACE. All Rights Reserved.
+</footer>
+
+</body>
+</html>
